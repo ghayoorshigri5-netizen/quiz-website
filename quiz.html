@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Page</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f');
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+}
+
+h2 {
+    text-align: center;
+}
+
+.question {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+.options label {
+    display: block;
+    padding: 8px;
+    margin: 5px 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    background: green;
+    color: white;
+    cursor: pointer;
+}
+
+/* MOBILE PERFECT */
+@media (max-width:600px) {
+    .container {
+        margin: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Quiz Test</h2>
+
+    <form id="quizForm"></form>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+</div>
+
+<script>
+
+// 🔥 Questions + Correct Answers
+let quiz = [
+{q:"اسلام کا پہلا رکن کیا ہے؟",opt:["نماز","روزہ","کلمہ","زکوٰۃ"],ans:2},
+{q:"نماز کتنی فرض ہیں؟",opt:["3","4","5","6"],ans:2},
+{q:"قرآن کس زبان میں ہے؟",opt:["اردو","عربی","انگریزی","فارسی"],ans:1},
+{q:"روزہ کس مہینے میں رکھا جاتا ہے؟",opt:["محرم","شعبان","رمضان","ذوالحجہ"],ans:2},
+{q:"زکوٰۃ کتنے فیصد ہے؟",opt:["1%","2.5%","5%","10%"],ans:1},
+{q:"اسلام کے کتنے ارکان ہیں؟",opt:["3","4","5","6"],ans:2},
+{q:"فجر کی نماز میں کتنی رکعت ہیں؟",opt:["2","3","4","5"],ans:0},
+{q:"قرآن کی پہلی سورت کون سی ہے؟",opt:["البقرہ","الفاتحہ","الناس","اخلاص"],ans:1},
+{q:"اسلام کا مقدس شہر کون سا ہے؟",opt:["لاہور","مدینہ","مکہ","کراچی"],ans:2},
+{q:"حج کس مہینے میں ہوتا ہے؟",opt:["رمضان","شوال","ذوالحجہ","ربیع الاول"],ans:2}
+];
+
+let form = document.getElementById("quizForm");
+
+// show questions
+quiz.forEach((x,i)=>{
+    form.innerHTML += `
+    <div class="question">
+        <p><b>Q${i+1}:</b> ${x.q}</p>
+        <div class="options">
+            ${x.opt.map((o,j)=>`
+                <label>
+                    <input type="radio" name="q${i}" value="${j}">
+                    ${o}
+                </label>
+            `).join("")}
+        </div>
+    </div>
+    `;
+});
+
+// submit function
+function submitQuiz(){
+
+    let score = 0;
+    let wrong = [];
+
+    for(let i=0;i<quiz.length;i++){
+
+        let sel = document.querySelector(`input[name="q${i}"]:checked`);
+
+        if(!sel){
+            alert("Question "+(i+1)+" missing ❌");
+
+            document.getElementsByClassName("question")[i].scrollIntoView({
+                behavior:"smooth"
+            });
+
+            return;
+        }
+
+        if(parseInt(sel.value) === quiz[i].ans){
+            score++;
+        }else{
+            wrong.push("Q"+(i+1));
+        }
+    }
+
+    // ✅ ADMIN کے لیے result save
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    localStorage.setItem("result", JSON.stringify({
+        ...user,
+        score: score,
+        total: quiz.length,
+        wrong: wrong
+    }));
+
+    window.location.href = "success.html";
+}
+
+</script>
+
+</body>
+</html>

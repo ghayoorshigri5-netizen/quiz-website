@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markaz Islami Uloom</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f');
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background: green;
+    color: white;
+}
+
+.reset-btn {
+    background: red;
+    color: white;
+}
+
+.error {
+    color: yellow;
+    font-size: 12px;
+}
+
+/* MOBILE PERFECT */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Markaz Islami Uloom</h1>
+    <p>Please enter your details</p>
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter Email">
+    <div class="error" id="emailError"></div>
+
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <div class="error" id="nameError"></div>
+
+    <label>Father Name</label>
+    <input type="text" id="father" placeholder="Enter Father Name">
+    <div class="error" id="fatherError"></div>
+
+    <label>City</label>
+    <input type="text" id="city" placeholder="Enter City">
+    <div class="error" id="cityError"></div>
+
+    <label>Area</label>
+    <input type="text" id="area" placeholder="Enter Area">
+    <div class="error" id="areaError"></div>
+
+    <label>Contact Number</label>
+    <input type="text" id="phone" placeholder="Enter Contact Number">
+    <div class="error" id="phoneError"></div>
+
+    <button class="submit-btn" onclick="submitForm()">Submit</button>
+    <button type="reset" class="reset-btn">Reset</button>
+
+</div>
+
+<script>
+function submitForm(){
+
+let email = document.getElementById("email").value;
+let name = document.getElementById("name").value;
+let father = document.getElementById("father").value;
+let city = document.getElementById("city").value;
+let area = document.getElementById("area").value;
+let phone = document.getElementById("phone").value;
+
+let valid = true;
+
+document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+// validation (same as before)
+if(!email.includes("@")){
+document.getElementById("emailError").innerText="Enter valid email";
+valid=false;
+}
+if(name===""){
+document.getElementById("nameError").innerText="Enter name";
+valid=false;
+}
+if(father===""){
+document.getElementById("fatherError").innerText="Enter father name";
+valid=false;
+}
+if(city===""){
+document.getElementById("cityError").innerText="Enter city";
+valid=false;
+}
+if(area===""){
+document.getElementById("areaError").innerText="Enter area";
+valid=false;
+}
+if(phone.length<11){
+document.getElementById("phoneError").innerText="Enter valid number";
+valid=false;
+}
+
+if(valid){
+
+// ✅ ADMIN کے لیے data save (hidden)
+let userData = {
+email,
+name,
+father,
+city,
+area,
+phone
+};
+
+localStorage.setItem("user", JSON.stringify(userData));
+
+// next page
+window.location.href = "quiz.html";
+}
+}
+</script>
+
+</body>
+</html>

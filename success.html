@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submission Successful</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* MAIN BOX */
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    max-width: 400px;
+}
+
+/* ICON */
+.success-icon {
+    font-size: 60px;
+    color: lightgreen;
+    margin-bottom: 10px;
+}
+
+/* TITLE */
+h1 {
+    margin-bottom: 10px;
+}
+
+/* TEXT */
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* BUTTON */
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: green;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width:600px){
+    .container {
+        margin: 20px;
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success-icon">✔️</div>
+
+    <h1>Submission Successful</h1>
+
+    <p>
+        Your form has been successfully submitted.<br>
+        Thank you very much for your participation.<br>
+        Your process has been completed successfully.
+    </p>
+
+    <button onclick="goHome()">Back to Home</button>
+
+</div>
+
+<script>
+function goHome(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
